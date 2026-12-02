@@ -20,10 +20,9 @@ def Qn(x, constant=2.21914, finite_corr=True):
     # Calculate all pairwise absolute differences using NumPy broadcasting
     diffs = np.abs(x[:, np.newaxis] - x)
 
-    # Flatten the upper triangle of the absolute differences matrix and sort
-    diffs_flat = np.triu(diffs).flatten()
-    diffs_flat = diffs_flat[diffs_flat != 0]  # Remove zeros from the diagonal
-    diffs_flat.sort()
+    # Take all pairs i < j by index (not by value) so that zero distances
+    # from tied observations are counted, as in R robustbase
+    diffs_flat = np.sort(diffs[np.triu_indices(n, k=1)])
 
     # Calculate the index for Qn estimation
     h = int(np.floor(n / 2) + 1)
