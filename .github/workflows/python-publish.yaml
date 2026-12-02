@@ -34,18 +34,18 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Check release tag matches robustbase/version.py
-        run: |
-          TAG="${GITHUB_REF_NAME#v}"
-          PKG=$(python -c "exec(open('robustbase/version.py').read()); print(__version__)")
-          if [ "$TAG" != "$PKG" ]; then
-            echo "::error::Release tag '$TAG' does not match robustbase/version.py '$PKG'"
-            exit 1
-          fi
       - name: Build package
         run: |
           python -m pip install --upgrade pip build
           python -m build
+      - name: Check built version matches release tag
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          ls dist/
+          if ! ls dist/robustbase-"$TAG"-*.whl dist/robustbase-"$TAG".tar.gz >/dev/null 2>&1; then
+            echo "::error::Built files are not version '$TAG'"
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: dist

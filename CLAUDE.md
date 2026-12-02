@@ -28,6 +28,6 @@ tox                                                        # py39–py313 + flak
 
 ## Versioning & release
 
-- `setup.py` derives the version from `git describe --tags` at build time and writes it to `VERSION`; building requires a git checkout with a tag (it asserts the result contains `.` and no `-`). `robustbase/version.py` holds a separate hardcoded `__version__` that must be bumped manually.
-- Publishing to PyPI happens via `.github/workflows/python-publish.yaml` when a GitHub release is published: it runs tests, fails if the release tag (minus any leading `v`) differs from `robustbase/version.py`, then uploads via PyPI Trusted Publishing (no API token) from the `pypi` environment. When adding a dependency, update `requirements.txt` **and** `install_requires` in `setup.py`.
+- `setup.py` derives the version from `git describe --tags` at build time and writes it to `VERSION`; building requires a git checkout with a tag (it asserts the result contains `.` and no `-`). `robustbase/version.py` reads `__version__` from the installed package metadata (`"unknown"` when not installed), so never hardcode a version there; the git tag is the only source.
+- Publishing to PyPI happens via `.github/workflows/python-publish.yaml` when a GitHub release is published: it runs tests, fails if the built files' version differs from the release tag (minus any leading `v`), then uploads via PyPI Trusted Publishing (no API token) from the `pypi` environment. When adding a dependency, update `requirements.txt` **and** `install_requires` in `setup.py`.
 - When adding an estimator, also export it in `stats/__init__.py` and add a usage example to `README.md`.
