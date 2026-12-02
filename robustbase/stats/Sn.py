@@ -1,14 +1,17 @@
 import numpy as np
 from robustbase.utils.median import median
 
+
 def Sn(x, constant=1.1926, finite_corr=True):
     """
     Sn scale estimator, Gaussian efficiency 58%
 
     Parameters:
     - x: list or array-like, numeric vector of observations.
-    - constant: float, number by which the result is multiplied; the default achieves consistency for normally distributed data.
-    - finite_corr: bool, logical indicating if the finite sample bias correction factor should be applied. Default to True unless constant is specified.
+    - constant: float, number by which the result is multiplied; the default
+      achieves consistency for normally distributed data.
+    - finite_corr: bool, logical indicating if the finite sample bias correction
+      factor should be applied. Default to True unless constant is specified.
 
     Returns:
     - float: Sn scale estimator.
