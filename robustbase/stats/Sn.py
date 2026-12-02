@@ -1,4 +1,5 @@
 import numpy as np
+from robustbase.utils.median import median
 
 def Sn(x, constant=1.1926, finite_corr=True):
     """
@@ -17,14 +18,12 @@ def Sn(x, constant=1.1926, finite_corr=True):
     if n < 2:
         raise ValueError("At least 2 observations are required.")
 
-    # Calculate all pairwise absolute differences
-    pairwise_diffs = np.abs(np.subtract.outer(x, x))
+    x = np.asarray(x, dtype=float)
 
-    # Calculate the medians of the pairwise absolute differences
-    medians = np.median(pairwise_diffs, axis=0)
-
-    # Calculate the Sn estimator
-    sn = constant * np.median(medians)
+    # Sn = c * LOMED_i HIMED_j |x_i - x_j|, with j over all points incl. i (as in R)
+    d = np.abs(x[:, np.newaxis] - x)
+    himeds = np.partition(d, n // 2, axis=1)[:, n // 2]  # HIMED_j for each i
+    sn = constant * median(himeds, low=True)  # LOMED_i
 
     # Apply finite sample correction if specified
     if finite_corr:
