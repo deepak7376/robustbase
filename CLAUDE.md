@@ -11,11 +11,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```sh
 pip install -r requirements.txt -r dev-requirements.txt   # note: README wrongly says requirements-dev.txt
 
-PYTHONPATH=$PWD pytest tests/                              # what CI runs (Python 3.9–3.13)
+PYTHONPATH=$PWD pytest tests/                              # what CI runs (Python 3.10–3.13)
 PYTHONPATH=$PWD pytest tests/test_Qn.py::test_Qn           # single test
 pytest --cov=robustbase --cov-report=term-missing          # coverage, as in tox
 flake8 robustbase tests setup.py                           # lint, max-line-length 88 (tox.ini); CI enforces it
-tox                                                        # py39–py313 + flake8
+tox                                                        # py310–py313 + flake8
 ```
 
 ## Architecture
