@@ -1,24 +1,29 @@
 from setuptools import setup, find_packages
 import subprocess
-import os
 
 # Get the version from git tags
 version = (
-    subprocess.run(["git", "describe", "--tags"], stdout=subprocess.PIPE)
+    subprocess.run(
+        ["git", "describe", "--tags"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL
+    )
     .stdout.decode("utf-8")
     .strip()
 )
 
-if "-" in version:
-    v, i, s = version.split("-")
-    version = v + "+" + i + ".git." + s
+if version:
+    if "-" in version:
+        v, i, s = version.split("-")
+        version = v + "+" + i + ".git." + s
+    # Write the version to a file (shipped in the sdist via MANIFEST.in)
+    with open("VERSION", "w", encoding="utf-8") as fh:
+        fh.write("%s\n" % version)
+else:
+    # No git checkout (e.g. building a wheel from the sdist): use the VERSION file
+    with open("VERSION", encoding="utf-8") as fh:
+        version = fh.read().strip()
 
 assert "-" not in version
 assert "." in version
-
-# Write the version to a file
-with open("VERSION", "w", encoding="utf-8") as fh:
-    fh.write("%s\n" % version)
 
 # Read the long description from the README file
 with open('README.md', encoding='utf-8') as f:
@@ -26,15 +31,17 @@ with open('README.md', encoding='utf-8') as f:
 
 # Setup function
 setup(
-    name='robustbase', 
-    version=version, 
-    description='A Python Based Library to Calculate Estimators (Sn, Qn, MAD, IQR, covComed)', 
-    long_description=long_description, 
+    name='robustbase',
+    version=version,
+    description=(
+        'A Python Based Library to Calculate Estimators (Sn, Qn, MAD, IQR, covComed)'
+    ),
+    long_description=long_description,
     long_description_content_type='text/markdown',
-    url='https://github.com/deepak7376/robustbase', 
-    author='Deepak Yadav', 
-    author_email='dky.united@gmail.com', 
-    license='MIT', 
+    url='https://github.com/deepak7376/robustbase',
+    author='Deepak Yadav',
+    author_email='dky.united@gmail.com',
+    license='MIT',
     packages=find_packages(),  # Automatically find packages
     include_package_data=True,
     project_urls={
@@ -46,19 +53,17 @@ setup(
         'Intended Audience :: Developers',
         'License :: OSI Approved :: MIT License',
         'Programming Language :: Python :: 3',
-        'Programming Language :: Python :: 3.6',
-        'Programming Language :: Python :: 3.7',
-        'Programming Language :: Python :: 3.8',
         'Programming Language :: Python :: 3.9',
+        'Programming Language :: Python :: 3.10',
+        'Programming Language :: Python :: 3.11',
+        'Programming Language :: Python :: 3.12',
+        'Programming Language :: Python :: 3.13',
     ],
     keywords='robust statistics robustness Sn Qn MAD IQR',
-    python_requires='>=3.0',
+    python_requires='>=3.9',
     install_requires=[
-        'certifi>=2019.11.28',
-        'docutils>=0.15.2',
         'numpy>=1.18.0',
         'scipy>=1.13.1',
-        'statistics>=1.0.3.5',
     ],
     extras_require={
         'dev': [

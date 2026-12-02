@@ -7,7 +7,8 @@ def median(x, low=False, high=False):
 
     Parameters:
     - x: list or array-like, numeric vector of observations.
-    - low: bool, if True, return the low median for even sample size. If ``True``, ``high`` is ignored.
+    - low: bool, if True, return the low median for even sample size. If ``True``,
+      ``high`` is ignored.
     - high: bool, if True, return the high median for even sample size.
 
     Returns:

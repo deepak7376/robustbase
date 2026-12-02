@@ -5,7 +5,16 @@ from collections import namedtuple
 
 CovComedResult = namedtuple('CovComedResult', ['cov', 'center', 'weights'])
 
-def covComed(X, n_iter=2, reweight=False, tol_solve=1e-7, trace=False, wgt_fun="01.original", control=None):
+
+def covComed(
+    X,
+    n_iter=2,
+    reweight=False,
+    tol_solve=1e-7,
+    trace=False,
+    wgt_fun="01.original",
+    control=None,
+):
     if control is None:
         control = {}
 
@@ -26,7 +35,9 @@ def covComed(X, n_iter=2, reweight=False, tol_solve=1e-7, trace=False, wgt_fun="
     for i in range(n_iter):
         # Check if covariance matrix is singular
         if np.linalg.matrix_rank(cov) < cov.shape[0]:
-            raise LinAlgError("Covariance matrix is singular. Cannot proceed with computations.")
+            raise LinAlgError(
+                "Covariance matrix is singular. Cannot proceed with computations."
+            )
 
         # Compute Mahalanobis distances
         inv_cov = solve(cov, np.eye(cov.shape[0]), assume_a='pos')
@@ -51,8 +62,10 @@ def covComed(X, n_iter=2, reweight=False, tol_solve=1e-7, trace=False, wgt_fun="
     # Final reweighting step
     if reweight:
         if np.linalg.matrix_rank(cov) < cov.shape[0]:
-            raise LinAlgError("Covariance matrix is singular. Cannot proceed with computations.")
-        
+            raise LinAlgError(
+                "Covariance matrix is singular. Cannot proceed with computations."
+            )
+
         inv_cov = solve(cov, np.eye(cov.shape[0]), assume_a='pos')
         dists = np.array([mahalanobis(x, center, inv_cov) for x in X])
         if wgt_fun == "01.original":
@@ -61,6 +74,7 @@ def covComed(X, n_iter=2, reweight=False, tol_solve=1e-7, trace=False, wgt_fun="
             raise ValueError("Only '01.original' wgtFUN is implemented")
 
     return CovComedResult(cov, center, weights)
+
 
 # Example usage
 if __name__ == "__main__":

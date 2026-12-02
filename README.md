@@ -98,6 +98,10 @@ pip install -r requirements.txt -r requirements-dev.txt
 
 ## Recent Changes
 
+### Version 3.0.8
+- Fixed `Qn` returning wrong values when the sample contains tied values (#22).
+- Fixed `Sn` using the plain median instead of R's low/high medians for even sample sizes.
+
 ### Version 3.0.0
 - Changed the API's call
 - Refactored the dir structure

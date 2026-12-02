@@ -1,13 +1,16 @@
 import numpy as np
 
+
 def Qn(x, constant=2.21914, finite_corr=True):
     """
     Qn scale estimator, Gaussian efficiency 82%
 
     Parameters:
     - x: list or array-like, numeric vector of observations.
-    - constant: float, number by which the result is multiplied; the default achieves consistency for normally distributed data.
-    - finite_corr: bool, logical indicating if the finite sample bias correction factor should be applied. Default to True unless constant is specified.
+    - constant: float, number by which the result is multiplied; the default
+      achieves consistency for normally distributed data.
+    - finite_corr: bool, logical indicating if the finite sample bias correction
+      factor should be applied. Default to True unless constant is specified.
 
     Returns:
     - float: Qn scale estimator.
@@ -20,10 +23,9 @@ def Qn(x, constant=2.21914, finite_corr=True):
     # Calculate all pairwise absolute differences using NumPy broadcasting
     diffs = np.abs(x[:, np.newaxis] - x)
 
-    # Flatten the upper triangle of the absolute differences matrix and sort
-    diffs_flat = np.triu(diffs).flatten()
-    diffs_flat = diffs_flat[diffs_flat != 0]  # Remove zeros from the diagonal
-    diffs_flat.sort()
+    # Take all pairs i < j by index (not by value) so that zero distances
+    # from tied observations are counted, as in R robustbase
+    diffs_flat = np.sort(diffs[np.triu_indices(n, k=1)])
 
     # Calculate the index for Qn estimation
     h = int(np.floor(n / 2) + 1)
@@ -33,9 +35,12 @@ def Qn(x, constant=2.21914, finite_corr=True):
     corr_factor = bias_corr(n)
 
     # Calculate the Qn estimator
-    qn = constant * diffs_flat[k - 1] * corr_factor if finite_corr else constant * diffs_flat[k - 1]
+    qn = constant * diffs_flat[k - 1]
+    if finite_corr:
+        qn = qn * corr_factor
 
     return qn
+
 
 def bias_corr(n):
     """
@@ -65,5 +70,6 @@ def bias_corr(n):
         corr_factor = 1 / ((corr_factor / n) + 1)
     else:
         corr_factor = np.array([0.399356, 0.99365, 0.51321, 0.84401, 0.61220,
-                                0.85877, 0.66993, 0.87344, 0.72014, 0.88906, 0.75743])[n - 2]
+                                0.85877, 0.66993, 0.87344, 0.72014, 0.88906,
+                                0.75743])[n - 2]
     return corr_factor
