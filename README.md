@@ -93,7 +93,7 @@ For local development setup:
 ```sh
 git clone https://github.com/deepak7376/robustbase
 cd robustbase
-pip install -r requirements.txt -r requirements-dev.txt
+pip install -r requirements.txt -r dev-requirements.txt
 ```
 
 ## Recent Changes
